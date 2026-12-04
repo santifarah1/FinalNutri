@@ -344,6 +344,57 @@ const BANCO_CRUDO = [
  ['Liebig (1840): el crecimiento lo limita el recurso más escaso, no el total','Imagen del barril: el agua se escapa por la duela más corta','En animales, la producción la frena el nutriente más en falta','Por eso hay que conocer qué aporta cada alimento: para detectar el limitante'],
  'Respuesta modelo: los puntos de arriba. Si te salieron casi todos, contala como bien.'],
 
+[1,'mc','Según la clase, ¿qué tres cosas hay que articular para alimentar a un animal?',
+ ['Alimentos disponibles, requerimientos y objetivo productivo','Pasto, agua y sales minerales','Energía, proteína y fibra de la dieta','Sanidad, genética y ambiente del sistema'],
+ 'Alimentar no es "darle de comer": es hacer encajar lo que hay, lo que el animal necesita y lo que queremos producir.'],
+[1,'mc','¿Qué es un alimento?',
+ ['Un material comestible que al digerirse libera sustancias que el animal absorbe y usa','Cualquier sustancia química que tenga energía bruta','Solo los productos de origen vegetal que come el animal','Lo que el productor compra para armar la dieta'],
+ 'Puede ser vegetal, animal o mineral, aporta uno o más nutrientes y se da solo o dentro de una dieta.'],
+[1,'mc','¿De qué depende el valor de un alimento?',
+ ['De su composición, su digestibilidad y la forma de suministro','Solo de cuánta proteína bruta tiene','Solo de su precio en el mercado','De su color, olor y textura'],
+ 'No alcanza con lo que tiene adentro: importa cuánto se digiere y cómo se le da al animal.'],
+[1,'mc','¿Qué nutrientes enumera la clase?',
+ ['Oxígeno, agua, carbohidratos, proteínas, lípidos, vitaminas y minerales','Solo carbohidratos, proteínas y lípidos','Agua, fibra, almidón y azúcares','Energía, proteína, FDN y cenizas'],
+ 'Los nutrientes son las sustancias químicas de los alimentos que el animal usa para mantenerse, crecer, producir y reproducirse.'],
+[1,'mc','¿Qué grupo tiene una dieta mixta con gran plasticidad, como cerdos y humanos?',
+ ['Omnívoros','Herbívoros','Carnívoros','Rumiantes'],
+ 'Herbívoros: dieta vegetal con mucha fibra. Carnívoros: dieta animal de alta densidad energética. Omnívoros: mixta.'],
+[1,'mc','¿Por qué los forrajes secos (clase 1) suelen necesitar suplementación?',
+ ['Porque su mucha pared celular llena el rumen y limita el consumo','Porque no aportan nada de fibra efectiva','Porque tienen demasiada agua','Porque superan el 20% de proteína bruta'],
+ 'Igual aportan fibra efectiva, imprescindible para que el rumen funcione bien.'],
+[1,'mc','En los forrajes frescos (clase 2), ¿qué pone un límite físico al consumo?',
+ ['El agua que contienen','El almidón del grano','La urea que acumulan','Las cenizas del suelo'],
+ 'Tienen menos de 18-20% de MS: el animal se llena de agua. Son la base volumétrica de los sistemas pastoriles.'],
+[1,'ord','Ordená la secuencia de confección de un silaje:',
+ ['Corte','Compactación','Eliminación del oxígeno','Fermentación'],
+ 'Su calidad depende del estado de la planta al cortar y de cómo se hizo el silo.'],
+[1,'mc','¿Cuáles son macrominerales?',
+ ['Ca, P, Na, K, Mg y S','Cu, Zn, Mn y Fe','I, Co y Se','Ca, Cu, Se y Zn'],
+ 'Microminerales: Cu, Zn, Mn, Fe, I, Co y Se. Se necesitan en cantidades chicas y no aportan energía.'],
+[1,'mc','¿Cuál de estos es un micromineral?',
+ ['Selenio','Calcio','Fósforo','Magnesio'],
+ 'Ca, P y Mg son macrominerales. Microminerales: Cu, Zn, Mn, Fe, I, Co y Se.'],
+[1,'mc','¿Cuáles son concentrados proteicos de origen animal?',
+ ['Harina de carne y hueso y harina de pescado','Expeller de soja y harina de girasol','Pulpa cítrica y melaza','Grano de maíz y de sorgo'],
+ 'Los vegetales son harina y expeller de soja, harina de girasol y expeller de algodón. La urea es NNP.'],
+[1,'mc','¿En qué clase entran la pulpa cítrica y la melaza?',
+ ['Concentrados energéticos (clase 4)','Concentrados proteicos (clase 5)','Aditivos (clase 8)','Forrajes secos (clase 1)'],
+ 'Son subproductos que suben la densidad energética, como el maíz, el sorgo, el trigo y la cebada.'],
+[1,'mc','¿Qué tipos de aditivos menciona la clase?',
+ ['Digestivos y metabólicos, de control ruminal y tecnológicos','Solo antibióticos promotores','Minerales y vitaminas','Energéticos y proteicos'],
+ 'Ionóforos, probióticos y enzimas; buffers y reguladores de la fermentación; conservantes, antioxidantes e inhibidores de mohos.'],
+[1,'vf','Los bovinos son muy selectivos y nunca comen lo más fibroso.',
+ false,
+ 'Falso. Tienen selectividad intermedia: seleccionan, pero cuando la oferta aprieta comen también lo más fibroso.',
+ 'Selectividad intermedia…'],
+[1,'mc','¿Cuánta materia seca tiene un grano?',
+ ['89-91%','33-35%','13-15%','50-60%'],
+ 'Forraje fresco 13-24%, silaje 33-35%, heno ≈ 85%, harina ≈ 87% y grano 89-91%.'],
+[1,'vf','Una vaca con buena genética pero mal comida no expresa su potencial.',
+ true,
+ 'Verdadero. La alimentación interactúa con sanidad, genética y ambiente y modula la eficiencia de todo el sistema. Además, una vaca mal comida se enferma más.',
+ 'Pensá en cómo interactúan los cuatro factores.'],
+
 // ───────── CLASE 2 ─────────
 [2,'mc','En el rumiante, la energía de los carbohidratos llega al animal principalmente como…',
  ['Ácidos grasos volátiles (AGV)','Glucosa absorbida en el intestino','Almidón sin digerir','Proteína microbiana'],
@@ -1027,22 +1078,27 @@ function dominio(preguntas, lista) {
   if (!lista.length) return 0;
   return lista.reduce((s, p) => s + dominioDe(preguntas[p.id]), 0) / lista.length;
 }
-function peso(reg) {
-  if (!reg || reg.v === 0) return 4;              // nunca vista
-  return [6, 4, 2.5, 1.2, 0.6, 0.4][Math.min(reg.box, 5)];
+function peso(reg, ahora = Date.now()) {
+  if (!reg || reg.v === 0) return 12;             // nunca vista: primero estas
+  const base = [6, 2, 1, .5, .3, .2][Math.min(reg.box, 5)];
+  const min = reg.ts ? (ahora - reg.ts) / 60000 : 1e9;   // ts no existe en registros viejos
+  const reciente = min < 15 ? .03 : min < 60 ? .15 : min < 360 ? .5 : 1;
+  return base * reciente;
 }
 function elegir(pool, usadas, preguntas) {
   let cand = pool.filter(p => !usadas.has(p.id));
   if (!cand.length) { usadas.clear(); cand = pool.slice(); }
-  const total = cand.reduce((s, p) => s + peso(preguntas[p.id]), 0);
+  const ahora = Date.now();
+  const pesos = cand.map(p => peso(preguntas[p.id], ahora));
+  const total = pesos.reduce((s, w) => s + w, 0);
   let r = Math.random() * total;
-  for (const p of cand) { r -= peso(preguntas[p.id]); if (r <= 0) return p; }
+  for (let i = 0; i < cand.length; i++) { r -= pesos[i]; if (r <= 0) return cand[i]; }
   return cand[cand.length - 1];
 }
 function registrar(reg, ok, fecha) {
   const r = reg ? { ...reg } : { v: 0, ok: 0, box: 0, ult: fecha };
   r.v += 1; if (ok) { r.ok += 1; r.box = Math.min(r.box + 1, 5); } else r.box = 0;
-  r.ult = fecha; return r;
+  r.ult = fecha; r.ts = Date.now(); return r;
 }
 function nota(gano, aciertos, total) {
   const acc = total ? aciertos / total : 0;
